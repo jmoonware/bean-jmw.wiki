@@ -1,10 +1,10 @@
-# Background:
+# Background
 
 I am a long-term (20+ years) user of Quicken personal finance software. Like most people, I have a love/hate relationship with Quicken. Lately, it was mostly hate.
 
 So I was finally motivated enough to find an alternative. I was delighted to discover plaintext accounting and the tool Beancount.
 
-# Bean_jmw
+# Bean-jmw
 
 I poked around in the various repositories, but didn't find quite what I wanted. I had to lift-over 20+ years of Quicken QIF export files from a number of accounts. My "categories" in Quicken were a bit over-grown and ad-hoc, or even missing in some cases.
 
