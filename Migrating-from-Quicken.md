@@ -1,0 +1,14 @@
+Here is the basic outline of steps:
+
+* Export Quicken accounts in QIF format, including transactions and security lists (prices, etc. don't need to be included) to the downloads directory
+* Hand-edit each QIF file to include a couple header lines identfying the account for the Beancount importer (examples can be found in the QIF files in the tests directory.)
+* Make sure you have a properly configured accts.py file in the same downloads directory as the QIF file(s)
+  * I keep separate ledgers, so only have one QIF importer uncommented at a time in the accts.py file
+* Import QIF file using 
+  ```
+  bean-jmw.bci extract
+  ```
+* Hand-edit resulting yaml rules to map Quicken 'categories' to beancount Accounts.
+* Iterate with 'extract' until satisfied with the account assignments 
+* Run bean-check and clean up transactions (probably with a combination of cost-basis info from your brokerage and hand-editing)
+* Run and enjoy reports from your new beancount ledger!
