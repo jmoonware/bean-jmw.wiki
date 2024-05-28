@@ -6,7 +6,7 @@ Here is the basic outline of steps:
   * I keep separate ledgers, so only have one QIF importer uncommented at a time in the accts.py file
 * Import QIF file using 
   ```
-  python -m bean-jmw.bci extract
+  python -m beanjmw.bci extract
   ```
 * Hand-edit resulting yaml rules to map Quicken 'categories' to beancount Accounts.
 * Iterate with 'extract' until satisfied with the account assignments 
