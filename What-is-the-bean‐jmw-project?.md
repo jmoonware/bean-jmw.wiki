@@ -8,14 +8,22 @@ So I was finally motivated enough to find an alternative. I was delighted to dis
 
 I poked around in the various repositories, but didn't find quite what I wanted. I had to lift-over 20+ years of Quicken QIF export files from a number of accounts. My "categories" in Quicken were a bit over-grown and ad-hoc, or even missing in some cases.
 
-I wanted a way to easily assign payees to checks, and then payees to accounts in a Beancount ledger. I wanted to assign accounts with simple regex rules, and base those on guesses from my Quicken QIF files. I wanted the rules to be easily editable. I don't care too much about performance, but I don't want imports to take more than a few seconds if possible. I also wanted to generate reports as I could before in Quicken.
+Here were my motivations for this project:
 
-This isn't for everyone - here are some considerations:
+* I want a way to easily assign payees to checks, and then payees to accounts in a Beancount ledger. 
+* I want to assign accounts with simple regex rules, and base those on guesses from my Quicken QIF files (and/or a list of rules accumulated from each new download.) 
+* I want the assignment rules to be easily editable, so some sort of text format. 
+* I don't care too much about performance, but I don't want imports to take more than a few seconds. Generating reports can take longer, but not longer than seconds to minutes. 
+* I want incremental ledger updates to be as painless as possible (so good account assignment guesses and de-duplication are must-haves) 
+* I want to generate reports as I could before in Quicken
+  * Easy include/exclude rules for accounts in top-level (Income, Expenses, Assets, Liabilities) reports
+  * A breakdown of investments by account, sector, individual stocks, etc (something like the Quicken "Portfolio X-Ray")
+  * Plots of investment performance and cost basis over time for individual securities
 
-1. I prefer to use the command line. And, God help me, vim.
-1. I am pretty familiar with Python/C/C++ etc. and building software tools
-1. I have the time to invest in learning both the software and accounting background information 
+This isn't for everyone - here are some other peculiarities to me:
 
-# The Migration Process
+* I prefer to use the command line. And, God help me, vi/vim.
+* I only need Linux compatibility
+* I am pretty familiar with Python/C/C++ etc. and building software tools
+* I have the time to invest in learning both the software and accounting background information 
 
-TBD
