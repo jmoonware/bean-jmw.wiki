@@ -1,0 +1,47 @@
+# Staging script stage.py
+
+In an ideal world, once you have separate ledgers, and your accts.py file is correctly configured, all you have to do to update your ledgers is:
+
+* Download files (ofx, csv, etc.) from your financial institutions into the $FINROOT/downloads directory (where $FINROOT is the path to where you keep your ledgers, e.g. /home/_username_/finances or something similar)
+* Open a shell, activate your python venv for bean-jmw (in this example, named 'beanenv'), and change directory to your root downloads directory
+    ```
+    source .venvs/beanenv/bin/activate
+    cd $FINROOT/downloads
+    ```
+* Extract downloaded files with:
+    ```
+    python -m beanjmw.stage --extract
+    ```
+* Probably you have to edit the downloads/yaml/_Account_.yaml files by hand at this point
+* Run 'stage.py' with the --extract option again
+* If everything passes bean-check, then run
+    ```
+    python -m beanjmw.stage --update --remove
+    ```
+* That's it - your ledgers are all updated!
+* Best to archive your downloaded files with 
+    ```
+    python -m beanjmw.bci file -o ../files
+    ```
+  * That way, you won't run the risk of re-importing these transactions again. Although the de-duplication SHOULD work fine with re-importing, if you hand-edit your release candidate ledgers to make balance checks work, you may run into issues (see below under troubleshooting)
+
+# Troubleshooting bean-check failures
+
+If you are failing somewhere, run
+    ```
+    python -m beanjmw.stage --check -v
+    ```
+The -v option will print exactly what is failing in bean-check. Here are some of the most common failure modes:
+
+* Mis-configured or missing accts.py file
+  * Make sure accts.py is in the downloads directory
+  * If you don't have an accts.py, use the example files ([example_accts.py](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/example_accts.py) and [example_ledgers.py](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/example_ledgers.py)), which need to be concatenated and renamed 'accts.py' in your downloads directory.
+  * Make sure you have an importer for each account/file type encountered
+
+* Importers not recognizing the downloaded files
+  * Note that the generic csv importer requires downloaded file names to end with the last 4 digits of the account number (I might change this in the future, where the account number would be in the file itself so the name wouldn't matter. However, as a unique name must be provided upon download anyway, it seems easier to just provide the appended name rather than editing the downloaded file separately.) 
+
+* Balance check failure
+  * Beancount assumes the balance is computed at 12:00:00 AM (first thing) on the date indicated; however many (most?) institutions report balances at the download time. You see the problem - if there are, say, cleared transactions in the morning, and you do an afternoon download, Beancount will compute balances WITHOUT your morning transactions, which will fail.
+  * Fortunately, it is usually easy to artificially move either the balance assertion or a small number of transactions by one day one way or the other
+  * HOWEVER, if you move transactions, if you happen to download this date range again from your institution and re-extract, de-duplication will fail (as bean-jmw uses exact date matching at the moment.) So better to move the date of the balance assertion if you can.
