@@ -8,7 +8,9 @@ Here is the basic outline of steps:
   ```
   python -m beanjmw.bci extract
   ```
-* Hand-edit resulting yaml rules to map Quicken 'categories' to beancount Accounts.
+Note that output goes to stdout, so redirect to a file name of your choice. Until you have all your yaml rules in order, the contents of this file are basically not that useful (and will most likely fail bean-check.)
+
+* Hand-edit resulting yaml rules (in the 'yaml' subdirectory) to map Quicken 'categories' to beancount Accounts.
 * Iterate with 'extract' until satisfied with the account assignments 
 * Run bean-check and clean up transactions (probably with a combination of cost-basis info from your brokerage and hand-editing)
 * Run and enjoy reports from your new beancount ledger!
