@@ -8,4 +8,8 @@ This Wiki contains more details about each script and how to structure your ledg
 
 If you are new here, I suggest reading in this order:
 
-1. https://github.com/jmoonware/bean-jmw/wiki/What-is-the-bean%E2%80%90jmw-project%3F
+1. [What is bean-jmw?](https://github.com/jmoonware/bean-jmw/wiki/What-is-the-bean%E2%80%90jmw-project%3F)
+2. [Ledgers and accts.py](https://github.com/jmoonware/bean-jmw/wiki/Structuring-your-ledgers-and-accts.py)
+3. [Extracting and assigning new entries](https://github.com/jmoonware/bean-jmw/wiki/Extraction-Script) 
+4. [Staging Script - automating the extraction process](https://github.com/jmoonware/bean-jmw/wiki/Staging-Script)
+5. [Reporting](https://github.com/jmoonware/bean-jmw/wiki/Reporting-Scripts)
