@@ -3,6 +3,7 @@
 In an ideal world, once the ledgers are separated, and the accts.py file is correctly configured, update ledgers with the 'stage' script using the following pattern:
 
 | Step | Action                  | Description           |
+|------|-------------------------|-----------------------|
 | 1    | stage --last            | Get last update dates for each institutional account ledger |
 | 2    | _download_              | Download files from last date to today from various web sites |
 | 3    | stage --identify        | Make sure that the downloaded files will be extracted as expected |
