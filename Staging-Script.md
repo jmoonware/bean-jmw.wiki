@@ -3,12 +3,12 @@
 In an ideal world, once you have separate ledgers, and your accts.py file is correctly configured, all you have to do to update your ledgers is:
 
 
-* Open a shell, activate your python venv for bean-jmw (in this example, named 'beanenv'), and change directory to your root downloads directory
+* Open a shell, activate your python venv for bean-jmw (in this example, named 'beanenv'), and change directory to your root downloads directory:
     ```
     source .venvs/beanenv/bin/activate
     cd $FINROOT/downloads
     ```
-I usually define an alias at this point so I can just type 'stage' when I want to run the script:
+* I usually define an alias at this point so I can just type 'stage' when I want to run the script:
     ```
     alias stage='python -m beanjmw.stage'
     ```
@@ -17,11 +17,11 @@ I usually define an alias at this point so I can just type 'stage' when I want t
     ```
     stage --last
     ```
-or if the alias isn't defined above, use
+    or if the alias isn't defined above, use
     ```
     python -m beanjmw.stage --last
     ```
-which will print the latest date in a specific ledger - presumably when it was last updated. From here on I will assume the alias is defined.
+    which will print the latest date in a specific ledger - presumably when it was last updated. From here on I will assume the alias is defined.
  
 * Download files (ofx, csv, etc.) from your financial institutions into the $FINROOT/downloads directory (where $FINROOT is the path to where you keep your ledgers, e.g. /home/_username_/finances or something similar)
 
