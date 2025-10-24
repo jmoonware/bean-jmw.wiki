@@ -11,11 +11,13 @@ The bci.py script essentially calls a single function [ingest](https://github.co
 All the auto-assign mojo is found in the "hook" function _process_extracted_entries_ (defined in the bci.py script and various importers/filters.) 
 
 Diving into the Beancount [ingest](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py#L45) function, we see that the [argparse](https://docs.python.org/3/library/argparse.html) lib (along with sub-parsers) is used extensively. This library can be used for programs (e.g. _prog_) that follow this sort of pattern for "actions" (which are basically other programs/modules):
+
     ```
     prog action1 <action1 args> 
     prog action2 <action2 args> 
     ...
     ```
+
 Here, each "action" is a different sub-program, with potentially different arguments. Beancount invokes one of the specified actions from the modules [extract](https://github.com/beancount/beancount/blob/v2/beancount/ingest/extract.py),[identify](https://github.com/beancount/beancount/blob/v2/beancount/ingest/identify.py), or [file](https://github.com/beancount/beancount/blob/v2/beancount/ingest/file.py). It does this by calling [command](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py#L148) on the [added command for sub-parsers](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py#L116). The chosen sub-parser then calls a default [run](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py#L133) function.
 
 Personally, I don't like using a library called "argparse" to do anything other than actually, you know, parsing arguments (as opposed to invoking sub-programs), but that is just my wacky take. Beancount didn't invent this pattern so I can't blame them too much, other than choosing to use it.
