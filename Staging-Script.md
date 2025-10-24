@@ -2,26 +2,50 @@
 
 In an ideal world, once you have separate ledgers, and your accts.py file is correctly configured, all you have to do to update your ledgers is:
 
-* Download files (ofx, csv, etc.) from your financial institutions into the $FINROOT/downloads directory (where $FINROOT is the path to where you keep your ledgers, e.g. /home/_username_/finances or something similar)
+
 * Open a shell, activate your python venv for bean-jmw (in this example, named 'beanenv'), and change directory to your root downloads directory
     ```
     source .venvs/beanenv/bin/activate
     cd $FINROOT/downloads
     ```
-* Extract downloaded files with:
+I usually define an alias at this point so I can just type 'stage' when I want to run the script:
     ```
-    python -m beanjmw.stage --extract
+    alias stage='python -m beanjmw.stage'
     ```
-* Probably you have to edit the downloads/yaml/_Account_.yaml files by hand at this point
-* Run 'stage.py' with the --extract option again
-* If everything passes bean-check, then run
+
+* The first thing to do is see when you last updated your ledgers (if you don't have any ledgers yet, you can skip this step)
     ```
-    python -m beanjmw.stage --update --remove
+    stage --last
+    ```
+or if the alias isn't defined above, use
+    ```
+    python -m beanjmw.stage --last
+    ```
+which will print the latest date in a specific ledger - presumably when it was last updated. From here on I will assume the alias is defined.
+ 
+* Download files (ofx, csv, etc.) from your financial institutions into the $FINROOT/downloads directory (where $FINROOT is the path to where you keep your ledgers, e.g. /home/_username_/finances or something similar)
+
+* Make sure that Beancount recognizes the files you downloaded - the identify step will show you which files and importers will be used in the 'extract' step. Note that the 'identify' step doesn't change any files yet.
+    ```
+    stage --identify
+    ```
+
+* If the files you downloaded look like they are recognized correctly, then extract downloaded files with:
+    ```
+    stage --extract
+    ```
+The 'extract' step rarely succeeds the first time (almost never for checking accounts, often succeeds for lightly-used brokerage accounts.)
+
+* Probably you have to edit the yaml/_Account_.yaml files by hand at this point to update any new patterns that have been detected. Detailed instructions about these files are found on this Wiki.
+* Run 'stage' with the --extract option again. If you are still seeing errors (like if a balance is off) then use the -v option to see exactly what the error is.
+* Fix any errors, then when everything passes bean-check, run
+    ```
+    stage --update --remove
     ```
 * That's it - your ledgers are all updated!
 * Best to archive your downloaded files with 
     ```
-    python -m beanjmw.bci file -o ../files
+    stage --archive
     ```
   * That way, you won't run the risk of re-importing these transactions again. Although the de-duplication SHOULD work fine with re-importing, if you hand-edit your release candidate ledgers to make balance checks work, you may run into issues (see below under troubleshooting)
 
@@ -29,7 +53,7 @@ In an ideal world, once you have separate ledgers, and your accts.py file is cor
 
 If you are failing somewhere, run
     ```
-    python -m beanjmw.stage --check -v
+    stage --check -v
     ```
 The -v option will print exactly what is failing in bean-check. Here are some of the most common failure modes:
 
