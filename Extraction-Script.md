@@ -4,7 +4,7 @@ You will probably not need to use the extraction script bci.py directly - use th
 
 However, some of the files bci.py uses and generates are important to the overall workflow, so here is a brief description of what it does. You can skip to the next section if you don't want to read about some of the Beancount internals, which you won't need unless you are writing scripts.
 
-The bci.py script essentially calls a single [function]([ingest](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py) from the Beancount library at the very bottom of the [file](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/bci.py#L150):
+The bci.py script essentially calls a single function [ingest](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py#L45) from the [script_utils module](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py) from the Beancount library at the very bottom of the [bci.py file](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/bci.py#L150):
     ```
     scripts_utils.ingest(CONFIG, hooks=[process_extracted_entries])
     ```
