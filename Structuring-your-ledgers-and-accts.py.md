@@ -14,6 +14,8 @@ Beancount is written to most easily work with a single big ledger file.
 
 This project (specifically the 'stage' script) uses account-specific sub ledgers. I use the convention that there is a 'master' ledger file (called, unimaginatively 'master.bc') that merely includes all the sub-ledger files (often named, although these can be anything, as '<institution nickname+last4 of account>.bc')
 
+Run the [example.sh](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/example.sh) script to see an example of how the mutli-ledger format is structured (including how to split an existing ledger file into multiple sub-ledger files.)
+
 Why use sub-ledgers like this when Beancount really is designed for 'one big ledger'?
 
 One big advantage of having a single file for a ledger is that any 'chart of accounts' plug-in is going to have all the information independent of which institutional account is being worked on. With multiple ledgers, when I edit my account for, say, a credit card, and I want to assign to an account that has only been in my, say, checking account file, then my auto-completion plug-in won't be able to give me a relevant hint (so I may not remember the precise spelling or hierarchy of the account.)  This can be solved with a separate 'chart-of-accounts' file and an appropriate plug-in (I don't know of one that actually exists unfortunately.)
