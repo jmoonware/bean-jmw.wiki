@@ -15,7 +15,7 @@ Diving into the Beancount [ingest](https://github.com/beancount/beancount/blob/v
     ```
     prog action1 <action1 args> 
     prog action2 <action2 args> 
-    ...
+    etc.
     ```
 
 Here, each "action" is a different sub-program, with potentially different arguments. Beancount invokes one of the specified actions from the modules [extract](https://github.com/beancount/beancount/blob/v2/beancount/ingest/extract.py),[identify](https://github.com/beancount/beancount/blob/v2/beancount/ingest/identify.py), or [file](https://github.com/beancount/beancount/blob/v2/beancount/ingest/file.py). It does this by calling [command](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py#L148) on the [added command for sub-parsers](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py#L116). The chosen sub-parser then calls a default [run](https://github.com/beancount/beancount/blob/v2/beancount/ingest/scripts_utils.py#L133) function.
