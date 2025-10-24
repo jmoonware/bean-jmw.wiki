@@ -12,7 +12,7 @@ The contents of these two example files should be concatenated and added as 'acc
 
 Beancount is written to most easily work with a single big ledger file. 
 
-This project (specifically the 'stage' script) uses account-specific sub ledgers. I use the convention that there is a 'master' ledger file (called, unimaginatively 'master.bc') that merely includes all the sub-ledger files (often named, although these can be anything, as '<institution nickname+last4 of account>.bc')
+The [stage](https://github.com/jmoonware/bean-jmw/wiki/Staging-Script) script, which is how I recommend day-to-day use of the bean-jmw project, uses account-specific sub ledgers. I use the convention that there is a 'master' ledger file (called, unimaginatively 'master.bc') that merely includes all the sub-ledger files (often named, although these can be anything, as '<institution nickname+last4 of account>.bc')
 
 Run the [example.sh](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/example.sh) script to see an example of how the mutli-ledger format is structured (including how to split an existing ledger file into multiple sub-ledger files.)
 
