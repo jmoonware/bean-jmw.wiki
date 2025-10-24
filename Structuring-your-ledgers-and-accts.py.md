@@ -12,7 +12,7 @@ The contents of these two example files should be concatenated and added as 'acc
 
 Beancount is written to most easily work with a single big ledger file. 
 
-This project (specifically the 'stage' script) uses account-specific sub ledgers. I use the convention that there is a 'master' ledger file (called, unimaginatively 'master.bc') that merely includes all the sub-ledger files (often named, although these can be anything, as <institution nickname><last4 of account>.bc)
+This project (specifically the 'stage' script) uses account-specific sub ledgers. I use the convention that there is a 'master' ledger file (called, unimaginatively 'master.bc') that merely includes all the sub-ledger files (often named, although these can be anything, as '<institution nickname+last4 of account>.bc')
 
 Why use sub-ledgers like this when Beancount really is designed for 'one big ledger'?
 
