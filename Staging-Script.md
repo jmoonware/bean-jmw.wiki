@@ -1,7 +1,20 @@
 # Staging script stage.py
 
-In an ideal world, once you have separate ledgers, and your accts.py file is correctly configured, all you have to do to update your ledgers is:
+In an ideal world, once the ledgers are separated, and the accts.py file is correctly configured, update ledgers with the 'stage' script using the following pattern:
 
+| Step | Action                  | Description           |
+| 1    | stage --last            | Get last update dates for each institutional account ledger |
+| 2    | _download_              | Download files from last date to today from various web sites |
+| 3    | stage --identify        | Make sure that the downloaded files will be extracted as expected |
+| 4    | stage --extract         | Extract new transactions to the staging area; if there are no errors then go to Step 8 |
+| 5    | _edit yaml files_       | Otherwise, edit the rules files if any new patterns can't be assigned |
+| 6    | stage --extract -v      | Why are there still errors? Usually a balance failed somewhere, so edit rc files directly |
+| 7    | stage --check -v        | Iterate steps 4-7 until check passes |
+| 8    | stage --update --remove | No errors - now we actually update the ledgers! |
+| 9    | stage --clean           | Recommended: Cleans up yaml files and removes any temp files |
+| 10   | stage --archive         | Recommended: Moves and renames the downloaded files to the archive folder |
+
+Here are the step-by-step instructions:
 
 * Open a shell, activate your python venv for bean-jmw (in this example, named 'beanenv'), and change directory to your root downloads directory:
     ```
