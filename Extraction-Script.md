@@ -36,9 +36,9 @@ The yaml files are created and used by the process_extracted_entries function de
 
 On each invocation, the following things happen:
 
-(1) De-duplicates any entries based on matching the exact dates and amounts in the existing sub-ledger. In practice I have found this to be pretty robust.
-(2) Checks to make sure the transaction is "balanced" (i.e. for Income/Expense, that the source and destination accounts are properly assigned. 
-(3) If the transaction is not balanced, then the function compares the narration of the transaction to a regex "rule" (for that particular ledger), and attempts to assign an account based on a match.
+  1. De-duplicates any entries based on matching the exact dates and amounts in the existing sub-ledger. In practice I have found this to be pretty robust.
+  2. Checks to make sure the transaction is "balanced" (i.e. for Income/Expense, that the source and destination accounts are properly assigned. 
+  3. If the transaction is not balanced, then the function compares the narration of the transaction to a regex "rule" (for that particular ledger), and attempts to assign an account based on a match.
 
 Each rule is a single line in the yaml file, and a "rule" is simply this:
     ```
