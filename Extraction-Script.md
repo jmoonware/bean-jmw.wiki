@@ -56,18 +56,18 @@ It's on my "to do" list to make this better - until then I just have to remember
 
 Often the only information in a hand-written check narration is the check number. It's hard to understand why major banks only provide (low resolution) images of checks, as opposed to the actual payee information in this day and age (come on, you know that their pattern recognition software has the payee in character form...) Yet this is the case as of this writing for some major banks, e.g. Bank of America.
 
-So I solved this problem using a special yaml/<Account_Name>_payees.yaml file. Each line of this file consists of:
+So I solved this problem using a special yaml/{Account Name}\_payees.yaml file. Each line of this file consists of:
 
-<check number>: <payee>
+  _checknumber_: _payee_
 
-Each time you download new transactions from your checking account, for every check written you will get a new entry (with an in-line comment that contains the date and amount) in the yaml/<Checking account name>_payees_unassigned.yaml file consisting of:
+Each time you download new transactions from your checking account, for every check written you will get a new entry (with an in-line comment that contains the date and amount) in the yaml/{Checking Account Name}\_payees\_unassigned.yaml file consisting of:
 
-<check number>: UNASSIGNED
+  _checknumber_: UNASSIGNED
 
 Right now I have to log into my checking account, look at each check individually and hand-enter the payee name (I guess if I kept a thorough written check-book I could just look at that as well.) But there is no avoiding entering the payee by hand for these types of accounts. Sucks if you use a lot of hand-written checks.
 
-Anyway, append the new <check number>: payee rules to the existing yaml/<Account_Name>_payees.yaml using your favorite text editing tool. I use vim, so I usually edit this file, then do a ':r <Checking account name>_payees_unassigned.yaml' command, which appends all the unassigned payee rules to my existing file, then edit the lines one-by-one.
+Anyway, append the new _checknumber: payee_ rules to the existing yaml/{Account Name}\_payees.yaml using your favorite text editing tool. I use vim, so I usually edit this file, then do a ':r {Checking Account Name}\_payees\_unassigned.yaml' command, which appends all the unassigned payee rules to my existing file, then edit the lines one-by-one.
 
 Maybe in the push-button world of tomorrow, checking account institutions will include text payee information. Until then vim it is.
 
-The next time transactions are extracted, every "Check <#>" narration gets appended by the payee in the yaml/<Checking account name>_payees.yaml file, which then allows the normal yaml/<Checking account name>.yaml file rules to be assigned. This means we are stuck with multiple iteration of "extract" for checking accounts, but again there isn't avoiding this until the downloads include the payees in text readable form.
+The next time transactions are extracted, every "Check #" narration gets appended by the payee in the yaml/{Checking Account Name}\_payees.yaml file, which then allows the normal yaml/{Checking Account Name}.yaml file rules to be assigned. This means we are stuck with multiple iterations of "extract" for checking accounts, but again, there is no avoiding this until the downloads include the payees in text readable form.
