@@ -1,6 +1,6 @@
 # Staging script stage.py
 
-In an ideal world, once the ledgers are separated, and the accts.py file is correctly configured, update ledgers with the 'stage' script using the following pattern:
+In an ideal world, once the ledgers are separated, and the accts.py file is correctly configured, update ledgers with the 'stage' script using the following pattern - it's not exactly a "one step update", but of course "one step update" was never one step either if you wanted your ledgers to be correct and all transactions categorized:
 
 | Step | Action                  | Description           |
 |------|-------------------------|-----------------------|
