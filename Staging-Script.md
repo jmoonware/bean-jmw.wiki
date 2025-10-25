@@ -12,7 +12,7 @@ In an ideal world, once the ledgers are separated, and the accts.py file is corr
 | 6    | stage --extract -v      | Why are there still errors? Usually a balance failed somewhere, so edit rc files directly |
 | 7    | stage --check -v        | Iterate steps 4-7 until check passes |
 | 8    | stage --update --remove | No errors - now we actually update the ledgers! |
-| 9    | stage --clean           | Recommended: Cleans up yaml files and removes any temp files |
+| 9    | stage --clean --remove  | Recommended: Cleans up yaml files and removes any temp files |
 | 10   | stage --archive         | Recommended: Moves and renames the downloaded files to the archive folder |
 
 Here are the step-by-step instructions:
