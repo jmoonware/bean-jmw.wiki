@@ -1,12 +1,17 @@
+In order for the stage.py (and the bci.py) scripts to function correctly, a correctly structured 'accts.py' file must exist in the folder where the scripts are being executed. This needs to be done before anything sensible will be produced. 
+
 #### About accts.py
 
 The file accts.py (which should be edited to suit your needs) contains two main things:
 
 * A Python list called CONFIG which is a list of importers ([Example](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/example_accts.py))
-* A Python dict of 'account':'name' pairs, where account is the string account (e.g. Assets:US:BofA:Checking) and the name is the string name prefix (e.g. bofa_checking) where the transactions for this account live ([Example](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/example_ledgers.py))
+* A Python dict named 'ledgersbyacct'. This contains a set of 'account':'name' pairs, where account is the string account (e.g. Assets:US:BofA:Checking) and the name is the string name prefix (e.g. bofa_checking) where the transactions for this account live ([Example](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/example_ledgers.py))
 
 The contents of these two example files should be concatenated and added as 'accts.py' in the downloads directory. Edit the actual names/values to reflect the use case, of course.
 
+There could also be some column mappings for any of the generic csv interpreters.
+
+See the [example script](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/example.sh) for how this can be done the first time. 
 
 #### One big ledger or account-specific sub-ledgers?
 
