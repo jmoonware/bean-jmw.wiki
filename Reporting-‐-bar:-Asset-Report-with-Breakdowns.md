@@ -24,3 +24,5 @@ In the example.sh output, the commands given above produce a text file 'Assets_R
 
 [Assets_Report_2025-10-29.txt](https://github.com/user-attachments/files/23266424/Assets_Report_2025-10-29.txt)
 
+It imports well into a spreadsheet where you can use the plotting tool of your choice (even [pie charts](https://theconversation.com/heres-why-you-should-almost-never-use-a-pie-chart-for-your-data-214576) if so inclined.)
+
