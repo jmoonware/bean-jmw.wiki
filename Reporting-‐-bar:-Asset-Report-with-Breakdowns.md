@@ -1,6 +1,6 @@
 ### bar.py
 
-The script 'bar.py' is used to break down assets by Sector, underlying holdings, account, etc.
+The script 'bar.py' is used to break down assets by sector, underlying holdings, account, etc.
 
 It needs a list of assets as input. The asset list can be generated from the output of the [bcr](https://github.com/jmoonware/bean-jmw/wiki/Reporting-%E2%80%90-bcr:-Cash-Flow,-Balance-Sheet) script. 
 
