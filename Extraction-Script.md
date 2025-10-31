@@ -44,6 +44,12 @@ Each rule is a single line in the yaml file, and a "rule" is simply this:
     ```
     <regex pattern>: <account>
     ```
+
+Here is an example (from the example.sh script):
+
+[Assets_US_BofA_Checking.yaml](https://github.com/user-attachments/files/23269939/Assets_US_BofA_Checking.yaml)
+
+
 If a regex matches, then <account> gets assigned. If multiple rules match, then the function checks to make sure these are all getting assigned to the same account. If they aren't, then an error is generated (which account should be used?) One of the yaml-processing [utility scripts](https://github.com/jmoonware/bean-jmw/blob/main/beanjmw/yaml_util.py) checks for this as a separate tool.
 
 Whenever a narration appears that _doesn't_ regex match one of the rules for that account, an error is generated and a new rule is added to the yaml/<Account Name>_unassigned.yaml file. The generated rule attempts to make a new regex pattern based on the narration, assigns the rule target to "Expenses:UNASSIGNED" by default. 
@@ -63,6 +69,8 @@ So I solved this problem using a special yaml/{Account Name}\_payees.yaml file. 
 Each time you download new transactions from your checking account, for every check written you will get a new entry (with an in-line comment that contains the date and amount) in the yaml/{Checking Account Name}\_payees\_unassigned.yaml file consisting of:
 
   _checknumber_: UNASSIGNED
+
+
 
 Right now I have to log into my checking account, look at each check individually and hand-enter the payee name (I guess if I kept a thorough written check-book I could just look at that as well.) But there is no avoiding entering the payee by hand for these types of accounts. Sucks if you use a lot of hand-written checks.
 
