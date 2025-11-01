@@ -50,7 +50,7 @@ Here are the step-by-step instructions:
     ```
 The 'extract' step rarely succeeds the first time (almost never for checking accounts, often succeeds for lightly-used brokerage accounts.)
 
-* Probably you have to edit the yaml/_Account_.yaml files by hand at this point to update any new patterns that have been detected. Detailed instructions about these files are found on this Wiki.
+* Probably you have to edit the yaml/_Account_.yaml files by hand at this point to update any new patterns that have been detected. Detailed instructions about these files are found on this [Wiki page](https://github.com/jmoonware/bean-jmw/wiki/Extraction-Script#the-yaml-rules-files).
 * Run 'stage' with the --extract option again. If you are still seeing errors (like if a balance is off) then use the -v option to see exactly what the error is.
 * Fix any errors, then when everything passes bean-check, run
     ```
