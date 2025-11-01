@@ -26,19 +26,19 @@ Anyway, one of the side-effects of invoking the extract module (as a sub-command
 
 Beancount was designed to use "one big ledger" approach, and that has some advantages. I decided, though, not to use this approach for a number of reasons that can be found [here](https://github.com/jmoonware/bean-jmw/wiki/Structuring-your-ledgers-and-accts.py#one-big-ledger-or-account-specific-sub-ledgers).
 
-#### The yaml rules files
+Each invocation of process_extracted_entries loads (or creates) yaml files in the yaml/ sub-folder in the downloads folder. The bci.py script runs the process_extracted_entries function for each sub-ledger indicated in the ledgersbyacct dict in accts.py.
 
-The yaml rules files will reside in the downloads/yaml directory. These are iteratively constructed over time, and usually need to be updated each time new transactions are downloaded (unless you have an unusually repetitive financial life.) They are mostly needed for checking/credit card accounts, although they may be needed for other types of accounts on occasion. One yaml file is used for each ledger (usually an account at a particular institution, e.g. for each credit card, checking, and savings account.)
+On each process_extracted_entries invocation, the following things happen:
 
-Parenthetically, the yaml files support starting a comment (in-line or otherwise) with the '#' character.
-
-The yaml files are created and used by the process_extracted_entries function described above. The bci.py script runs the  process_extracted_entries function for each sub-ledger indicated in the ledgersbyacct dict in accts.py.
-
-On each invocation, the following things happen:
-
-  1. De-duplicates any entries based on matching the exact dates and amounts in the existing sub-ledger. In practice I have found this to be pretty robust.
+  1. De-duplication of any entries based on matching the exact dates and amounts in the existing sub-ledger. In practice I have found this to be pretty robust.
   2. Checks to make sure the transaction is "balanced" (i.e. for Income/Expense, that the source and destination accounts are properly assigned. 
   3. If the transaction is not balanced, then the function compares the narration of the transaction to a regex "rule" (for that particular ledger), and attempts to assign an account based on a match.
+
+#### The yaml rules files
+
+The yaml rules files are iteratively constructed over time, and usually need to be (lightly) updated each time new transactions are downloaded (unless you have an unusually repetitive financial life.) They are mostly needed for checking/credit card accounts, although they may be needed for other types of accounts on occasion. One yaml file is used for each ledger (usually an account at a particular institution, e.g. for each credit card, checking, and savings accounts.)
+
+Parenthetically, the yaml files support starting a comment (in-line or otherwise) with the '#' character.
 
 Each rule is a single line in the yaml file, and a "rule" is simply this:
 
